@@ -1,0 +1,69 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 528: existence of the lattice connective constant"
+  description: >-
+    A formalization of the known theorem that for every positive integer
+    dimension k, the nth root of the number of n-step self-avoiding walks
+    from the origin in the integer lattice converges. Splitting a walk
+    into a prefix and translated suffix gives submultiplicativity; a straight
+    walk gives positivity, and Fekete's lemma applied to the logarithms gives
+    convergence. This does not determine the connective constants.
+  authors: ["AItoBit"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["AItoBit"]
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["60K35", "05C81"]
+sources:
+  - title: "Poor man's Monte Carlo"
+    authors: ["J. M. Hammersley", "K. W. Morton"]
+    type: "article"
+    relationship: "formalizes"
+    location: "J. Roy. Statist. Soc. Ser. B 16 (1954), 23–38; discussion 61–75."
+  - title: "Self-avoiding walks and connective constants"
+    authors: ["Geoffrey R. Grimmett", "Zhongyang Li"]
+    id: "https://arxiv.org/abs/1704.05884"
+    type: "article"
+    relationship: "background"
+    location: "Section 1.1."
+  - title: "Erdős Problems, Problem 528"
+    id: "https://www.erdosproblems.com/528"
+    type: "web post"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/AItoBit/erdos528-lean/blob/4623928ab07ca701a03e81a3c2f13f5b50c22b0f/Erdos528.lean"
+    relationship: "builds-on"
+    note: "The earlier public revision of this same Lean project and its original proof."
+status:
+  scope: "Only the established limit-existence variant for each positive dimension. The numerical determination problem remains open and is not included."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: "Prepared a Mathlib-only Challenge, ported module visibility and updated deprecated lemma names on the earlier public proof."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud computer"
+      prompting_notes: "Keep the exact limit-existence statement and its proof scope; do not claim a numerical evaluation."
+  spend_usd: "not tracked"
+  notes: "The original repository credits AI assistance via the Erdős Research Lab plugin without identifying the original model. This packaging does not claim a new mathematical theorem."
+fidelity:
+  divergences: "The count uses signed coordinate words from the origin. Distinct visited vertices enforce self-avoidance. Positive dimensions are explicit; the value at n = 0 does not affect the limit."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The pinned Lean build and axiom audit passed. A typecheck transfers the solution proof to an independently named copy of the exact Challenge statement. This does not represent Palomar intake or editorial review."
+alignment:
+  namespace: "Erdos528"
+  statements:
+    - source: "Formal Conjectures PR #7077, Erdős 528 limit-existence variant"
+      lean: "Erdos528.erdos_528.variants.limit_exists"
+      module: "Solution"
+      status: "proved"
+      note: "The signed-direction model and positive-dimensional existence statement match the variant; no value of the limit is asserted."
+acknowledgements: "Hammersley, Morton, the Formal Conjectures authors, Lean and Mathlib."

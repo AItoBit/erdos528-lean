@@ -22,3 +22,34 @@ only `propext`, `Classical.choice`, and `Quot.sound`.
 
 Developed with AI assistance using the Erdős Research Lab plugin. No claim of a
 new mathematical result is made.
+
+## Palomar package
+
+This branch ports the existing proof to Lean/Mathlib 4.35.0-rc2 (Mathlib
+commit `065356127b1dc0016f66b7283ce0ce2c4055aa55`). The earlier audit above
+refers to the old Lean/Mathlib 4.33.1 revision. The statement of
+`Erdos528.erdos_528.variants.limit_exists` is in `Challenge.lean`;
+`Solution.lean` exports the proof in `Erdos528.lean`. The
+`comparator.json` selects only the limit-existence theorem.
+
+The proof splits each self-avoiding walk into a prefix and a translated
+suffix, giving an injection into the product of the shorter walk sets.
+A straight walk makes the counts positive. Applying Fekete's lemma to
+their logarithms and exponentiating proves convergence. No connective
+constant is evaluated, and no new mathematical result is claimed.
+
+Reproduce with:
+
+```sh
+lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Data.Finset.Card Mathlib.Analysis.Subadditive Mathlib.Analysis.SpecialFunctions.Pow.Real
+lake --wfail build Solution
+lake build Challenge
+lake env lean Fidelity.lean
+lake env lean PrintAxioms.lean
+lake comparator --config comparator.json
+```
+
+The Challenge's one intentional placeholder is not used by the Solution.
+`Fidelity.lean` checks the same theorem with independent copies of the walk
+definitions. The selected Solution theorem uses only `propext`,
+`Classical.choice`, and `Quot.sound`.

@@ -2,11 +2,15 @@
 Copyright 2026 AItoBit.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Finset.Card
-import Lean.Elab.Tactic.Omega
-import Mathlib.Analysis.Subadditive
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Finset.Card
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Analysis.Subadditive
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 namespace Erdos528
 /-- A signed coordinate direction in $\mathbb Z^k$. -/
@@ -46,7 +50,7 @@ theorem vertices_firstPart {k m n : ℕ} (w : Fin (m+n) → Direction k)
     apply Finset.sum_eq_zero
     intro j _
     simp only [Fin.val_natAdd]
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   rw [hz, add_zero]
   rfl
 
@@ -63,13 +67,13 @@ theorem vertices_lastPart {k m n : ℕ} (w : Fin (m+n) → Direction k)
     apply Finset.sum_congr rfl
     intro j _
     simp only [Fin.val_castAdd]
-    rw [if_pos (by omega), if_pos j.isLt]
+    rw [ite_eq_left (by omega), ite_eq_left j.isLt]
   have hz : (∑ j : Fin n,
       if (j.natAdd m).val < m then displacement (w (j.natAdd m)) else 0) = 0 := by
     apply Finset.sum_eq_zero
     intro j _
     simp only [Fin.val_natAdd]
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   rw [hleft, hz, add_zero]
   congr 1
   apply Finset.sum_congr rfl
@@ -166,5 +170,12 @@ theorem limit_exists (k : ℕ) (hk : 0 < k) :
   rw [Real.rpow_def_of_pos (hp n)]
   congr 1
   simp only [div_eq_mul_inv, one_mul]
+
+/-- The known existence of the lattice self-avoiding walk connective constant.
+This declaration does not evaluate the constant. -/
+theorem erdos_528.variants.limit_exists (k : ℕ) (hk : 0 < k) :
+    ∃ C : ℝ, Filter.Tendsto (fun n : ℕ => (walkCount n k : ℝ) ^ (1 / (n : ℝ)))
+      Filter.atTop (nhds C) :=
+  _root_.Erdos528.limit_exists k hk
 
 end Erdos528
